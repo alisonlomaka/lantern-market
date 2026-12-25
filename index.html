@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201a24">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explore Lantern Market, a pixel-art fantasy adventure of quests, secrets, and metal-powered battles.">
+  <title>Lantern Market — A Pixel-Art Adventure</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #17141b;
+      --panel: #26202a;
+      --panel-light: #332a32;
+      --paper: #f0dec1;
+      --muted: #bdb1a5;
+      --gold: #e6bc81;
+      --ember: #c97b4c;
+      --line: #604b42;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--paper);
+      background:
+        linear-gradient(90deg, transparent 0 7%, #17141b55 7% 8%, transparent 8% 92%, #17141b55 92% 93%, transparent 93%),
+        repeating-linear-gradient(0deg, #39303a 0 2px, #2c252f 2px 30px, #493a3b 30px 32px, #352c35 32px 60px);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(100% - 32px, 1040px);
+      margin: 28px auto;
+      border: 2px solid #725548;
+      background: var(--ink);
+      box-shadow: 8px 10px 0 #120f15aa, inset 0 0 0 4px #b0846030;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--line);
+      background: #211b24;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .edition {
+      padding: 3px 9px;
+      border: 1px solid #705448;
+      color: var(--muted);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(38px, 8vw, 88px) clamp(24px, 7vw, 76px);
+      background:
+        radial-gradient(ellipse at 79% 50%, #d9945230, transparent 34%),
+        linear-gradient(110deg, #26202a 0%, #211b24 58%, #35252a 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: 10%;
+      bottom: 0;
+      width: 150px;
+      height: 190px;
+      border: 5px solid #735441;
+      border-bottom: 0;
+      background:
+        linear-gradient(90deg, transparent 47%, #735441 48% 52%, transparent 53%),
+        repeating-linear-gradient(0deg, #4a3635 0 22px, #735441 22px 26px);
+      clip-path: polygon(50% 0, 100% 23%, 100% 100%, 0 100%, 0 23%);
+      content: "";
+      opacity: .46;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--ember);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 9vw, 6.7rem);
+      font-weight: 700;
+      letter-spacing: -.06em;
+      line-height: .96;
+      text-shadow: 4px 5px 0 #0008;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .intro {
+      max-width: 530px;
+      margin: 22px 0 28px;
+      color: #d3c4b0;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .play {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 12px 20px;
+      border: 2px solid #f3d9a8;
+      background: var(--gold);
+      box-shadow: 4px 4px 0 #8e603f;
+      color: #241a1a;
+      font-size: 1rem;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    .play:hover, .play:focus-visible {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #8e603f;
+    }
+
+    .play:focus-visible, a:focus-visible {
+      outline: 3px solid #fff0c4;
+      outline-offset: 4px;
+    }
+
+    .play-mark {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border: 2px solid currentColor;
+      font-size: .75rem;
+    }
+
+    .note {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      padding: 26px clamp(20px, 4vw, 42px) 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .feature {
+      min-height: 132px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .feature b {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--paper);
+    }
+
+    .feature p, .controls p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 1.7em;
+      margin: 2px 1px;
+      padding: 0 5px;
+      border: 1px solid #756254;
+      border-bottom-width: 3px;
+      background: var(--panel-light);
+      color: var(--paper);
+      font: inherit;
+      font-size: .82em;
+      text-align: center;
+    }
+
+    .school-note {
+      margin: 20px clamp(20px, 4vw, 42px) 26px;
+      padding: 14px 17px;
+      border-left: 4px solid var(--ember);
+      background: #30242a;
+      color: #d3c4b0;
+      font-size: .88rem;
+    }
+
+    .school-note strong { color: var(--gold); }
+
+    footer {
+      padding: 13px 22px;
+      border-top: 1px solid var(--line);
+      color: #96897f;
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .hero::after { right: 3%; opacity: .2; }
+      .content { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./">Lantern Market</a>
+      <span class="edition">Browser edition</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <p class="eyebrow">A pixel-art fantasy adventure</p>
+        <h1 id="title">Lantern <span>Market</span></h1>
+        <p class="intro">Follow a trail of quests through a bustling city of ash, secrets, and steel. Explore the market by day; face metal-powered foes in side-view battles.</p>
+        <a class="play" href="game/index.html">
+          <span class="play-mark" aria-hidden="true">▶</span>
+          Play Lantern Market
+        </a>
+        <p class="note">Keyboard recommended · The game opens on its own page</p>
+      </section>
+
+      <section class="content" aria-label="Game details and controls">
+        <div>
+          <h2>Find your way through the city</h2>
+          <div class="features">
+            <article class="feature">
+              <b>Explore</b>
+              <p>Wander through districts, shops, interiors, and far-off regions.</p>
+            </article>
+            <article class="feature">
+              <b>Take on quests</b>
+              <p>Meet the locals and uncover a story that grows with every errand.</p>
+            </article>
+            <article class="feature">
+              <b>Fight in the arena</b>
+              <p>Jump across pixel-art platforms and use your metals in a fight.</p>
+            </article>
+          </div>
+        </div>
+        <aside class="controls">
+          <h2>Quick controls</h2>
+          <p>
+            City: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> move,
+            <kbd>E</kbd> interact, <kbd>Shift</kbd> sneak.<br><br>
+            Battle: <kbd>A</kbd>/<kbd>D</kbd> move,
+            <kbd>W</kbd> jump, <kbd>Space</kbd> swing,
+            <kbd>X</kbd> coin.<br><br>
+            Press the metal keys shown in the game to burn learned metals.
+          </p>
+        </aside>
+      </section>
+
+      <aside class="school-note">
+        <strong>Using a school Chromebook?</strong>
+        This site must be on an approved HTTPS host. School filters or device
+        settings may block personal sites or app installs; ask a teacher or IT
+        administrator to approve it. This page does not bypass school settings.
+      </aside>
+    </main>
+
+    <footer>Lantern Market · Made for keyboard play</footer>
+  </div>
+</body>
+</html>
